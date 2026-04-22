@@ -10,26 +10,11 @@ CREATE TABLE books (
 -- sửa cột
 ALTER TABLE books
 -- thêm cột
-ADD COLUMN date_input DATETIME;
+ADD COLUMN date_input DATE;
 
 CREATE TABLE BORROW_BOOKS (
 	borrow_id INT AUTO_INCREMENT PRIMARY KEY,
-    book_id CHAR(5),
+    book_id CHAR(5) NOT NULL,
     borrow_date DATE DEFAULT(CURRENT_DATE),
 	CONSTRAINT FOREIGN KEY (book_id) REFERENCES books(book_id)
 );
--- xóa cột
-ALTER TABLE books
-DROP COLUMN date_input;
--- chỉnh sửa kiểu dữ liệu
-ALTER TABLE books 
-MODIFY COLUMN quantity double;
-
-ALTER TABLE borrow_books
-MODIFY COLUMN borrow_date DATETIME DEFAULT(CURRENT_TIMESTAMP);
-
-ALTER TABLE books 
-RENAME COLUMN book_name TO title;
-
-ALTER TABLE books
-MODIFY COLUMN rental_price DECIMAL(10, 2) DEFAULT 10000;
